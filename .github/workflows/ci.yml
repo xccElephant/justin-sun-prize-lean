@@ -19,10 +19,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install bubblewrap and zstd
+      - name: Install bubblewrap and configure userns on Ubuntu 24.04
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends bubblewrap zstd
+          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null || echo 0)" = 1 ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
 
       - name: Install elan and pinned Lean toolchain
         run: |
