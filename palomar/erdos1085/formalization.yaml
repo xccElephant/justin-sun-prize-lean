@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1085: High-Dimensional Unit-Distance Upper Bound (d ≥ 4)"
+  description: >-
+    A Lean 4 formalization of Erdős's 1960 upper bound for the maximum number f_d(n) of
+    unit-distance pairs determined by n points in ℝ^d for every dimension d ≥ 4:
+    f_d(n) ≤ ((⌊d/2⌋ - 1) / (2 * ⌊d/2⌋) + o(1)) * n^2.
+    The proof establishes that no finite unit-distance graph in ℝ^d contains the complete
+    equipartite graph K_{p+1}(3) (p = ⌊d/2⌋) via a Gram-Schmidt orthogonal-planes obstruction
+    producing 2(p + 1) > d pairwise orthogonal nonzero vectors, and combines Mathlib's
+    minimum-degree Erdős-Stone theorem with iterative minimum-degree vertex deletion.
+    The statement matches erdos_1085.variants.upper_d4_erdos in google-deepmind/formal-conjectures.
+  authors:
+    - "Chucheng Xiang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chucheng Xiang"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05C35"]
+
+sources:
+  - title: "On sets of distances of n points in Euclidean space"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Magyar Tud. Akad. Mat. Kutató Int. Közl. 5 (1960), 165-169"
+    relationship: "formalizes"
+    note: "Formalizes the d ≥ 4 upper bound f_d(n) ≤ ((p - 1)/(2p) + o(1)) n^2 with p = ⌊d/2⌋."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 1085 (Formal Conjectures statement erdos_1085.variants.upper_d4_erdos)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/1085"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1085.lean"
+    relationship: "adapts"
+    note: "Inlines unitDistNum and f directly on top of Mathlib for self-contained Challenge auditing."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes erdos_1085.variants.upper_d4_erdos completely for all d ≥ 4 with zero sorries
+    and only standard Lean axioms [propext, Classical.choice, Quot.sound]. Other variants in
+    1085.lean (lower_d4_lenz, d = 2, d = 3, and the d ≥ 5 odd refinement) are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4, lake comparator, and nanoda"
+  notes: >-
+    Statement definitions and theorem signature were audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/1085.lean; the full proof is machine-checked by Lean's
+    kernel and independent external checkers.
+
+fidelity:
+  divergences: >-
+    None in mathematical meaning. The upstream notation ℝ^d is written as
+    EuclideanSpace ℝ (Fin d), and the definitions unitDistNum and f from
+    FormalConjecturesForMathlib are inlined verbatim into Challenge.Erdos1085 so Challenge
+    depends exclusively on Mathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chucheng Xiang"
+  notes: >-
+    Audited statement alignment against FormalConjectures/ErdosProblems/1085.lean, verified
+    zero sorry/admit/native_decide, checked #print axioms, and verified with lake comparator.
+
+alignment:
+  namespace: "Erdos1085"
+  statements:
+    - source: "Erdős (1960) upper bound for d ≥ 4; FormalConjectures 1085.lean"
+      lean: "Erdos1085.erdos_1085.variants.upper_d4_erdos"
+      module: "Challenge.Erdos1085"
+      status: "proved"
+      note: "Exact statement match with FormalConjectures/ErdosProblems/1085.lean."
+
+acknowledgements: >-
+  Mathlib4 (especially SimpleGraph.Extremal.ErdosStoneSimonovits), google-deepmind/formal-conjectures,
+  and erdosproblems.com.

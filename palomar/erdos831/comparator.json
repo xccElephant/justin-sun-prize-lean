@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge.Erdos831",
+  "solution_module": "Solution.Erdos831",
+  "theorem_names": ["Erdos831.erdos_831.variants.szekeres"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

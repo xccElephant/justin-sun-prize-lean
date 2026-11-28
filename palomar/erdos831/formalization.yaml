@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 831: Szekeres's Orthocenter Equal-Circumradius Uniqueness Theorem"
+  description: >-
+    A Lean 4 formalization of E. Szekeres's theorem cited in Erdős (1975) for Erdős Problem 831:
+    for any three non-collinear points x₁, x₂, x₃ in ℝ² not forming a right-angled triangle,
+    there exists a unique fourth point x₄ ∉ {x₁, x₂, x₃} such that {x₁, x₂, x₃, x₄} is in
+    general position (no three collinear, no four concyclic) and all four circumcircles
+    determined by its 3-element subsets have the same radius (namely x₄ is the orthocenter
+    H = x₁ + x₂ + x₃ - 2 O). The proof uses explicit Cramer circumcenters, the complex-norm
+    identity relating ‖H - O‖² - R² to diameter chords, orthogonality of altitudes for
+    non-collinearity, and circumcircle uniqueness on the reflected-center triangle {O₁₂, O₂₃, O₃₁}.
+    The statement matches erdos_831.variants.szekeres in google-deepmind/formal-conjectures.
+  authors:
+    - "Chucheng Xiang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chucheng Xiang"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["51M04", "52C10"]
+
+sources:
+  - title: "Some problems on elementary geometry"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "Esther Szekeres"
+        role: "original theorem proposer cited by Erdős"
+    type: "article"
+    location: "Austral. Math. Soc. Gaz. (1975), 2-3"
+    relationship: "formalizes"
+    note: "Formalizes Szekeres's orthocenter uniqueness theorem for equal circumradii (p. 2)."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 831 (Formal Conjectures statement erdos_831.variants.szekeres)"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    id: "https://www.erdosproblems.com/831"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/831.lean"
+    relationship: "adapts"
+    note: "Inlines NonTrilinear, NoFourConcyclic, InGeneralPosition, IsRightAngled, and circleRadii on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes erdos_831.variants.szekeres completely with zero sorries and only standard
+    Lean axioms [propext, Classical.choice, Quot.sound]. The open asymptotic problem erdos_831
+    for h(n) is outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4, lake comparator, and nanoda"
+  notes: >-
+    Statement definitions and theorem signature were audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/831.lean and FormalConjecturesForMathlib/Geometry/2d.lean;
+    the proof is machine-checked by Lean's kernel and independent external checkers.
+
+fidelity:
+  divergences: >-
+    None in mathematical meaning. Upstream ℝ² is represented via abbrev Plane :=
+    EuclideanSpace ℝ (Fin 2), and the helper predicates NonTrilinear, NoFourConcyclic,
+    InGeneralPosition, IsRightAngled, and circleRadii are inlined verbatim into
+    Challenge.Erdos831 so Challenge depends exclusively on Mathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chucheng Xiang"
+  notes: >-
+    Audited statement alignment against FormalConjectures/ErdosProblems/831.lean, verified
+    zero sorry/admit/native_decide, checked #print axioms, and verified with lake comparator.
+
+alignment:
+  namespace: "Erdos831"
+  statements:
+    - source: "Szekeres's theorem in Erdős (1975, p. 2); FormalConjectures 831.lean"
+      lean: "Erdos831.erdos_831.variants.szekeres"
+      module: "Challenge.Erdos831"
+      status: "proved"
+      note: "Exact statement match with FormalConjectures/ErdosProblems/831.lean."
+
+acknowledgements: >-
+  Mathlib4, google-deepmind/formal-conjectures, and erdosproblems.com.

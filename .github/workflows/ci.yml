@@ -1,0 +1,78 @@
+name: Verify Erdős #1085, #891, #831
+
+on:
+  push:
+    branches: [fc-erdos-1085-891-831, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-verify:
+    name: Build, Axiom Check, and Source Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Palomar Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+      - name: Verify zero sorry / admit / native_decide in proofs
+        run: |
+          if grep -rnE '\b(sorry|admit|native_decide|axiom)\b' ErdosProofs/ Solution/; then
+            echo "Forbidden token found in ErdosProofs/ or Solution/!"
+            exit 1
+          fi
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+      - name: Verify axioms for all three theorems
+        run: |
+          output=$(lake env lean Audit/Axioms.lean 2>&1)
+          echo "$output"
+          echo "$output" | grep -q "'Erdos1085.erdos_1085.variants.upper_d4_erdos' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          echo "$output" | grep -q "'Erdos891.erdos_891.variants.weisenberg' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+          echo "$output" | grep -q "'Erdos831.erdos_831.variants.szekeres' depends on axioms: \[propext, Classical.choice, Quot.sound\]"
+
+  palomar-preflight-1085:
+    name: Palomar Preflight (Erdős #1085)
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: erdos1085001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"palomar/erdos1085/comparator.json","formalization_metadata_path":"palomar/erdos1085/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  palomar-preflight-891:
+    name: Palomar Preflight (Erdős #891)
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: erdos0891001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"palomar/erdos891/comparator.json","formalization_metadata_path":"palomar/erdos891/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+
+  palomar-preflight-831:
+    name: Palomar Preflight (Erdős #831)
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@952cc3697b3f335c6cc0c21932e55ee92921dd35
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 952cc3697b3f335c6cc0c21932e55ee92921dd35
+      request_id: erdos0831001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"palomar/erdos831/comparator.json","formalization_metadata_path":"palomar/erdos831/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

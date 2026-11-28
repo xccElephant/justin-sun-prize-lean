@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 891: Weisenberg's Conditional Sharpness Variant under Dickson's Conjecture"
+  description: >-
+    A Lean 4 formalization of Weisenberg's conditional sharpness result for Erdős Problem 891:
+    assuming Dickson's conjecture, for every integer k ≥ 2 there exist infinitely many natural
+    numbers n such that every integer m in [n, n + p_1⋯p_k - 1) has at most k distinct prime
+    factors (ω(m) ≤ k), where p_1 < ⋯ < p_k are the first k primes.
+    The proof applies Dickson's conjecture to the family f_d(X) = (L / d) X + 1 for
+    1 ≤ d < P_k = p_1⋯p_k with L = (P_k - 1)!, proving degree-1 irreducibility in ℤ[X],
+    Schinzel admissibility at 0, and the primorial prime-factor bound ω(d) < k for 1 ≤ d < P_k.
+    The statement matches erdos_891.variants.weisenberg in google-deepmind/formal-conjectures.
+  authors:
+    - "Chucheng Xiang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chucheng Xiang"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11N05"]
+
+sources:
+  - title: "Erdős Problem 891 (Weisenberg's observation on Dickson's conjecture)"
+    contributors:
+      - name: "Stijn Cambie"
+        role: "problem-list contributor"
+      - name: "Weisenberg"
+        role: "proposer of conditional sharpness argument"
+      - name: "Thomas Bloom"
+        role: "problem-list curator"
+    id: "https://www.erdosproblems.com/891"
+    type: "web post"
+    location: "https://www.erdosproblems.com/891"
+    relationship: "formalizes"
+    note: "Formalizes Weisenberg's conditional proof that length p_1⋯p_k - 1 fails infinitely often under Dickson's conjecture."
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures statement erdos_891.variants.weisenberg"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "statement formalizer"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/891.lean"
+    relationship: "adapts"
+    note: "Inlines BunyakovskyCondition, SchinzelCondition, and the type of Dickson.dickson_conjecture on top of Mathlib."
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes erdos_891.variants.weisenberg completely for all k ≥ 2 with Dickson's conjecture
+    passed as an explicit theorem hypothesis (zero axioms beyond the standard Lean three).
+    The open conjecture erdos_891 and Schinzel's variant are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4 / Mathlib interactive proof development"
+      tool_setup: "AI-assisted proof engineering verified with Lean 4, lake comparator, and nanoda"
+  notes: >-
+    Statement definitions and theorem signature were audited line-by-line against upstream
+    FormalConjectures/ErdosProblems/891.lean and FormalConjectures/Wikipedia/Dickson.lean;
+    the proof is machine-checked by Lean's kernel and independent external checkers.
+
+fidelity:
+  divergences: >-
+    None in mathematical meaning. The upstream type_of% Dickson.dickson_conjecture hypothesis
+    and helper predicates BunyakovskyCondition and SchinzelCondition are inlined verbatim
+    into Challenge.Erdos891 so Challenge depends exclusively on Mathlib. The proof uses
+    L = (P_k - 1)! instead of lcm{1, ..., P_k - 1}, which equally satisfies d ∣ L for all
+    1 ≤ d < P_k.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Chucheng Xiang"
+  notes: >-
+    Audited statement alignment against FormalConjectures/ErdosProblems/891.lean, verified
+    zero sorry/admit/native_decide, checked #print axioms, and verified with lake comparator.
+
+alignment:
+  namespace: "Erdos891"
+  statements:
+    - source: "Weisenberg's Dickson sharpness argument; FormalConjectures 891.lean"
+      lean: "Erdos891.erdos_891.variants.weisenberg"
+      module: "Challenge.Erdos891"
+      status: "proved"
+      note: "Exact statement match with FormalConjectures/ErdosProblems/891.lean."
+
+acknowledgements: >-
+  Mathlib4, google-deepmind/formal-conjectures, and erdosproblems.com.

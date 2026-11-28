@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge.Erdos891",
+  "solution_module": "Solution.Erdos891",
+  "theorem_names": ["Erdos891.erdos_891.variants.weisenberg"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
