@@ -9,10 +9,16 @@ project:
     there exists a unique fourth point x₄ ∉ {x₁, x₂, x₃} such that {x₁, x₂, x₃, x₄} is in
     general position (no three collinear, no four concyclic) and all four circumcircles
     determined by its 3-element subsets have the same radius (namely x₄ is the orthocenter
-    H = x₁ + x₂ + x₃ - 2 O). The proof uses explicit Cramer circumcenters, the complex-norm
-    identity relating ‖H - O‖² - R² to diameter chords, orthogonality of altitudes for
-    non-collinearity, and circumcircle uniqueness on the reflected-center triangle {O₁₂, O₂₃, O₃₁}.
-    The statement matches erdos_831.variants.szekeres in google-deepmind/formal-conjectures.
+    H = x₁ + x₂ + x₃ - 2 O). Whereas Mathlib's Mathlib.Geometry.Euclidean.MongePoint already
+    formalizes the existence-side equal-circumradius and affine-independence properties of an
+    orthocentric system (EuclideanGeometry.OrthocentricSystem.exists_circumradius_eq and
+    EuclideanGeometry.OrthocentricSystem.affineIndependent), it does not deduce non-concyclicity
+    from the non-right-angle hypothesis or prove the converse uniqueness claim (∃! x₄) among all
+    general-position fourth points. This formalization proves both general-position existence
+    (via explicit Cramer circumcenters, the complex-norm diameter identity for ‖H - O‖² - R²,
+    and altitude orthogonality) and uniqueness (via circumcircle uniqueness on the reflected-center
+    triangle {O₁₂, O₂₃, O₃₁}), matching erdos_831.variants.szekeres in
+    google-deepmind/formal-conjectures.
   authors:
     - "Chucheng Xiang"
   license: "Apache-2.0"
@@ -48,14 +54,47 @@ sources:
     note: "Inlines NonTrilinear, NoFourConcyclic, InGeneralPosition, IsRightAngled, and circleRadii on top of Mathlib."
     license: "Apache-2.0"
     author_endorsement: "not-contacted"
+  - title: "Mathlib4: Monge point, orthocenter, and orthocentric systems (Mathlib.Geometry.Euclidean.MongePoint)"
+    authors:
+      - "Joseph Myers"
+    id: "https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Geometry/Euclidean/MongePoint.lean"
+    type: "formalization"
+    location: "https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Geometry/Euclidean/MongePoint.lean"
+    relationship: "background"
+    note: >-
+      Prior Mathlib formalization of EuclideanGeometry.OrthocentricSystem,
+      EuclideanGeometry.OrthocentricSystem.affineIndependent, and
+      EuclideanGeometry.OrthocentricSystem.exists_circumradius_eq (all four triangles of an
+      orthocentric system share the same circumradius). Does not prove non-concyclicity from
+      ¬ IsRightAngled or the uniqueness direction (∃! x₄) of Szekeres's theorem.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Geometry/Euclidean/MongePoint.lean"
+    relationship: "independent"
+    note: >-
+      Mathlib4's Mathlib.Geometry.Euclidean.MongePoint (Joseph Myers) defines
+      EuclideanGeometry.OrthocentricSystem and proves the existence-side equal-circumradius
+      property EuclideanGeometry.OrthocentricSystem.exists_circumradius_eq together with
+      EuclideanGeometry.OrthocentricSystem.affineIndependent (and
+      EuclideanGeometry.Triangle.dist_orthocenter_reflection_circumcenter /
+      EuclideanGeometry.exists_dist_eq_circumradius_of_subset_insert_orthocenter).
+      Scope distinction: Mathlib takes t.orthocenter ∉ Set.range t.points as a premise and
+      establishes equal circumradii and non-collinearity for that orthocentric quadruple,
+      whereas Erdos831.erdos_831.variants.szekeres additionally derives H ∉ {x₁, x₂, x₃} and
+      NoFourConcyclic {x₁, x₂, x₃, H} from ¬ IsRightAngled x₁ x₂ x₃ and proves the converse
+      uniqueness claim (∃! x₄) that no other general-position point x₄ yields a single
+      circumradius across its four triples. Our proof is self-contained and does not import
+      MongePoint.lean.
 
 status:
   scope: >-
-    Formalizes erdos_831.variants.szekeres completely with zero sorries and only standard
-    Lean axioms [propext, Classical.choice, Quot.sound]. The open asymptotic problem erdos_831
-    for h(n) is outside scope.
+    Formalizes erdos_831.variants.szekeres completely (existence, full planar general position
+    including NoFourConcyclic under ¬ IsRightAngled, and uniqueness ∃! x₄, going beyond
+    Mathlib.Geometry.Euclidean.MongePoint's orthocentric equal-circumradius existence theorem)
+    with zero sorries and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    The open asymptotic problem erdos_831 for h(n) is outside scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -83,8 +122,9 @@ review:
   reviewers:
     - "Chucheng Xiang"
   notes: >-
-    Audited statement alignment against FormalConjectures/ErdosProblems/831.lean, verified
-    zero sorry/admit/native_decide, checked #print axioms, and verified with lake comparator.
+    Audited statement alignment against FormalConjectures/ErdosProblems/831.lean and literature
+    scope against Mathlib.Geometry.Euclidean.MongePoint, verified zero sorry/admit/native_decide,
+    checked #print axioms, and verified with lake comparator.
 
 alignment:
   namespace: "Erdos831"
@@ -93,7 +133,12 @@ alignment:
       lean: "Erdos831.erdos_831.variants.szekeres"
       module: "Challenge.Erdos831"
       status: "proved"
-      note: "Exact statement match with FormalConjectures/ErdosProblems/831.lean."
+      note: >-
+        Exact statement match with FormalConjectures/ErdosProblems/831.lean, establishing both
+        general-position existence and uniqueness (∃! x₄) beyond Mathlib's
+        EuclideanGeometry.OrthocentricSystem.exists_circumradius_eq.
 
 acknowledgements: >-
-  Mathlib4, google-deepmind/formal-conjectures, and erdosproblems.com.
+  Mathlib4 (including Joseph Myers's orthocentric-system formalization in
+  Mathlib.Geometry.Euclidean.MongePoint), google-deepmind/formal-conjectures, and
+  erdosproblems.com.
