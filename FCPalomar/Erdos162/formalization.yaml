@@ -1,0 +1,116 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 162: Erdos-Spencer Logarithmic Bounds on Locally Balanced 2-Colorings of Complete Graphs"
+  description: >-
+    Unconditional Lean 4 + Mathlib proof of the Erdos-Spencer asymptotic bounds
+    Erdos162.erdos_162.variants.bounds from google-deepmind/formal-conjectures
+    (FormalConjectures/ErdosProblems/162.lean): for every alpha in [0, 1/2) there
+    exist positive constants c1, c2 > 0 such that eventually c1 * log n <= F(n, alpha) <= c2 * log n,
+    where F(n, alpha) is the minimum threshold k0 admitting a 2-coloring of the edges
+    of K_n in which every induced subgraph on k >= k0 vertices contains strictly more
+    than alpha * C(k, 2) edges of each color. The lower bound follows from R(m, m) <= 4^m
+    via monochromatic clique extraction, and the upper bound follows from the
+    probabilistic method over uniform 2-colorings using Hoeffding-Bernstein tail bounds
+    on symmetric ±1 edge sums.
+  authors:
+    - "Chucheng Xiang"
+  responsible_maintainers:
+    - "Chucheng Xiang"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Probabilistic Methods in Combinatorics"
+    authors:
+      - "Paul Erdos"
+      - "Joel Spencer"
+    type: "book"
+    location: "Chapter 9 (Academic Press, New York, 1974)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes F(n, alpha) = Theta_alpha(log n) for fixed alpha in [0, 1/2) by
+      combining Ramsey monochromatic clique lower bounds with probabilistic first-moment
+      Chernoff/Hoeffding upper bounds on uniform 2-colorings of K_n.
+  - title: "Erdos Problem #162"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/162"
+    type: "website"
+    relationship: "cites"
+    note: >-
+      Problem catalog entry corresponding to FormalConjectures/ErdosProblems/162.lean.
+  - title: "google-deepmind/formal-conjectures: FormalConjectures/ErdosProblems/162.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/162.lean"
+    type: "other"
+    license: "Apache-2.0"
+    relationship: "cites"
+    note: >-
+      Challenge.lean copies Erdos162.colourEdgeCount, Erdos162.IsBalancedAbove,
+      Erdos162.F, and Erdos162.erdos_162.variants.bounds verbatim from this revision.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05D40"
+
+status:
+  scope: >-
+    Proves the selected theorem Erdos162.erdos_162.variants.bounds unconditionally in
+    Lean 4 with Mathlib, verified against Challenge.lean via lake comparator across
+    Lean's default kernel, NanoDa, and con-ron.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos162.erdos_162.variants.bounds"
+      file: "FCPalomar/Erdos162/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/Erdos162/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization directed and audited by Chucheng Xiang.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material in drafting Lean tactics and structuring helper lemmas
+    under the direction of Chucheng Xiang. The mathematical results are credited to the
+    original authors listed under sources.
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean copies Erdos162.colourEdgeCount, Erdos162.IsBalancedAbove,
+    Erdos162.F, and Erdos162.erdos_162.variants.bounds verbatim from
+    FormalConjectures/ErdosProblems/162.lean (commit f606af160664c5a10952e9a957b100a1cd45bbeb),
+    omitting only FormalConjecturesUtil attributes.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with lake --wfail build (zero warnings), #print axioms check, and
+    lake comparator across the Lean kernel, NanoDa, and con-ron, plus statement-fidelity
+    comparison against google-deepmind/formal-conjectures.
+
+alignment:
+  namespace: "Erdos162"
+  statements:
+    - source: >-
+        Erdos-Spencer asymptotic bounds c1 * log n <= F(n, alpha) <= c2 * log n for
+        fixed alpha in [0, 1/2).
+      lean: "Erdos162.erdos_162.variants.bounds"
+      module: "FCPalomar.Erdos162.Solution"
+      status: "proved"

@@ -1,0 +1,149 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 1087: Erdos-Purdy Lower and Upper Bounds on Degenerate Point Quadruples in the Plane"
+  description: >-
+    Unconditional Lean 4 + Mathlib proofs of both Erdos-Purdy asymptotic bounds
+    Erdos1087.erdos_1087.variants.lower and Erdos1087.erdos_1087.variants.upper from
+    google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1087.lean):
+    for f(n), the maximum over n-point subsets P of R^2 of the number of 4-element
+    subsets determining at least one repeated pairwise distance, one has
+    n^3 * log n = O(f(n)) and f(n) = O(n^(7/2)) as n -> infinity. The lower bound
+    constructs degenerate quadruples on integer grids [0, m)^2 via primitive Gaussian
+    norm-equal pairs (a*d - b*c, a*c + b*d) and (a*c - b*d, a*d + b*c) combined with a
+    dyadic Euler-totient lower bound; the upper bound decomposes every degenerate
+    quadruple into an isosceles triple plus fourth point or a disjoint congruent-segment
+    pair and applies K_{2,3}-free pair-distance incidence counting via perpendicular
+    bisector and two-circle intersection bounds.
+  authors:
+    - "Chucheng Xiang"
+  responsible_maintainers:
+    - "Chucheng Xiang"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Some extremal problems in geometry"
+    authors:
+      - "Paul Erdos"
+      - "George Purdy"
+    id: "https://doi.org/10.1016/0097-3165(71)90028-8"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 10 (1971), 246-252"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the integer-lattice repeated-distance lower bound Omega(n^3 log n)
+      and K_{2,3}-free incidence upper bound O(n^(7/2)) for degenerate 4-point subsets
+      in the Euclidean plane.
+  - title: "Some extremal problems in geometry. IV"
+    authors:
+      - "Paul Erdos"
+      - "George Purdy"
+    type: "paper"
+    location: "Proceedings of the Seventh Southeastern Conference on Combinatorics, Graph Theory, and Computing (Congressus Numerantium XVII, 1976), 307-322"
+    relationship: "cites"
+    note: >-
+      Further discussion of degenerate point quadruples and repeated distances in R^2.
+  - title: "Erdos Problem #1087"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/1087"
+    type: "website"
+    relationship: "cites"
+    note: >-
+      Problem catalog entry corresponding to FormalConjectures/ErdosProblems/1087.lean.
+  - title: "google-deepmind/formal-conjectures: FormalConjectures/ErdosProblems/1087.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/ErdosProblems/1087.lean"
+    type: "other"
+    license: "Apache-2.0"
+    relationship: "cites"
+    note: >-
+      Challenge.lean copies the R^2 notation, distanceSet, distinctDistances,
+      Erdos1087.HasRepeatedDistance, Erdos1087.degenerateCount, Erdos1087.f,
+      Erdos1087.erdos_1087.variants.lower, and Erdos1087.erdos_1087.variants.upper
+      verbatim from this revision.
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.MG"
+  msc2020:
+    - "52C10"
+    - "05D05"
+
+status:
+  scope: >-
+    Proves both selected theorems Erdos1087.erdos_1087.variants.lower and
+    Erdos1087.erdos_1087.variants.upper unconditionally in Lean 4 with Mathlib,
+    verified against Challenge.lean via lake comparator across Lean's default kernel,
+    NanoDa, and con-ron.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos1087.erdos_1087.variants.lower"
+      file: "FCPalomar/Erdos1087/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/Erdos1087/comparator.json"
+    - declaration: "Erdos1087.erdos_1087.variants.upper"
+      file: "FCPalomar/Erdos1087/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "FCPalomar/Erdos1087/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: >-
+        AI-assisted Lean 4 formalization directed and audited by Chucheng Xiang.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material in drafting Lean tactics and structuring helper lemmas
+    under the direction of Chucheng Xiang. The mathematical results are credited to the
+    original authors listed under sources.
+
+fidelity:
+  divergences: >-
+    None. Challenge.lean copies the R^2 notation, distanceSet, distinctDistances,
+    Erdos1087.HasRepeatedDistance, Erdos1087.degenerateCount, Erdos1087.f,
+    Erdos1087.erdos_1087.variants.lower, and Erdos1087.erdos_1087.variants.upper
+    verbatim from FormalConjectures/ErdosProblems/1087.lean and
+    FormalConjecturesForMathlib/Geometry/{2d,Metric}.lean
+    (commit f606af160664c5a10952e9a957b100a1cd45bbeb), omitting only
+    FormalConjecturesUtil attributes.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with lake --wfail build (zero warnings), #print axioms check, and
+    lake comparator across the Lean kernel, NanoDa, and con-ron, plus statement-fidelity
+    comparison against google-deepmind/formal-conjectures.
+
+alignment:
+  namespace: "Erdos1087"
+  statements:
+    - source: >-
+        Erdos-Purdy lower bound n^3 * log n = O(f(n)) via repeated distances on
+        integer grids.
+      lean: "Erdos1087.erdos_1087.variants.lower"
+      module: "FCPalomar.Erdos1087.Solution"
+      status: "proved"
+    - source: >-
+        Erdos-Purdy upper bound f(n) = O(n^(7/2)) via K_{2,3}-free pair-distance
+        incidence bounds.
+      lean: "Erdos1087.erdos_1087.variants.upper"
+      module: "FCPalomar.Erdos1087.Solution"
+      status: "proved"

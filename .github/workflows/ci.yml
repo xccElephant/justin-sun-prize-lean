@@ -1,0 +1,62 @@
+name: Lean & Comparator CI
+
+on:
+  push:
+    branches:
+      - fc-erdos-162-1087
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build & Triple-Kernel Comparator
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install bubblewrap and zstd
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap zstd
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(tr -d '[:space:]' < lean-toolchain)"
+
+      - name: Check Palomar Lean source requirements
+        run: python3 scripts/check-lean-sources.py
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Strict build (zero warnings) of Solution modules
+        run: lake --wfail build FCPalomar.Erdos162.Solution FCPalomar.Erdos1087.Solution
+
+      - name: Build Challenge modules
+        run: lake build FCPalomar.Erdos162.Challenge FCPalomar.Erdos1087.Challenge
+
+      - name: Check axioms on all target theorems
+        run: |
+          cat > /tmp/check_axioms.lean <<'EOF'
+          import FCPalomar.Erdos162.Solution
+          import FCPalomar.Erdos1087.Solution
+          #print axioms Erdos162.erdos_162.variants.bounds
+          #print axioms Erdos1087.erdos_1087.variants.lower
+          #print axioms Erdos1087.erdos_1087.variants.upper
+          EOF
+          OUT=$(lake env lean /tmp/check_axioms.lean)
+          echo "$OUT"
+          if echo "$OUT" | grep -E "sorryAx|ofReduceBool|trustCompiler"; then
+            echo "Forbidden axiom detected!" >&2
+            exit 1
+          fi
+
+      - name: Run sandboxed lake comparator (Lean + NanoDa + con-ron)
+        run: ./scripts/verify-comparator.sh

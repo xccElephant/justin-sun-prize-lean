@@ -1,0 +1,14 @@
+{
+  "challenge_module": "FCPalomar.Erdos1087.Challenge",
+  "solution_module": "FCPalomar.Erdos1087.Solution",
+  "theorem_names": [
+    "Erdos1087.erdos_1087.variants.lower",
+    "Erdos1087.erdos_1087.variants.upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

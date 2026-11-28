@@ -1,0 +1,13 @@
+{
+  "challenge_module": "FCPalomar.Erdos162.Challenge",
+  "solution_module": "FCPalomar.Erdos162.Solution",
+  "theorem_names": [
+    "Erdos162.erdos_162.variants.bounds"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
