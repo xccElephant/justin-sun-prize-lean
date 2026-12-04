@@ -1,0 +1,19 @@
+name = "Erdos439"
+defaultTargets = ["Erdos439", "StatementAudit"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Erdos439"
+globs = ["Erdos439", "Erdos439.+"]
+
+[[lean_lib]]
+name = "StatementAudit"
