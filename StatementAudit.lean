@@ -45,6 +45,27 @@ public import Erdos623
 #check @Erdos623.Model.koepke_lemma_1_1
 #check @Erdos623.Model.starPropertyM_implies_E623M
 
+#check @Erdos623.Forcing.exists_generic_filter
+#check @Erdos623.Forcing.definable_forces
+#check @Erdos623.Forcing.truth_lemma
+#check @Erdos623.Forcing.memG_iff
+#check @Erdos623.Forcing.embedG_inj_and_mem
+#check @Erdos623.Forcing.forcingExt_models_ZFC
+#check @Erdos623.Forcing.succCardM_isRegular
+#check @Erdos623.Forcing.kappaCC_func_covering
+#check @Erdos623.Forcing.kappaCC_preserves_regular
+#check @Erdos623.Forcing.kappaCC_preserves_cardinals_ge
+#check @Erdos623.Forcing.kappaClosed_no_new_seq
+#check @Erdos623.Forcing.kappaClosed_no_new_bounded_subset
+#check @Erdos623.Forcing.kappaClosed_preserves_cardinals_le
+#check @Erdos623.Forcing.ForcingPosetIso.forcingExtEquiv
+#check @Erdos623.Forcing.ForcingPosetIso.cardinal_iff_of_posetIso
+#check @Erdos623.Forcing.isGenericFilter_projLeftG
+#check @Erdos623.Forcing.isGenericFilter_projRightG
+#check @Erdos623.Forcing.isGenericFilter_prod_right_in_ext
+#check @Erdos623.Forcing.prod_cc_closed_func_covering
+#check @Erdos623.Forcing.prod_cc_closed_preserves_regular
+
 #print axioms Erdos623.erdos623_iff_FS1
 #print axioms Erdos623.FS1_iff_FSOmega
 #print axioms Erdos623.FS_iff_Fr
@@ -76,3 +97,23 @@ public import Erdos623
 #print axioms Erdos623.Model.E623M_iff_FrOmegaM
 #print axioms Erdos623.Model.koepke_lemma_1_1
 #print axioms Erdos623.Model.starPropertyM_implies_E623M
+#print axioms Erdos623.Forcing.exists_generic_filter
+#print axioms Erdos623.Forcing.definable_forces
+#print axioms Erdos623.Forcing.truth_lemma
+#print axioms Erdos623.Forcing.memG_iff
+#print axioms Erdos623.Forcing.embedG_inj_and_mem
+#print axioms Erdos623.Forcing.forcingExt_models_ZFC
+#print axioms Erdos623.Forcing.succCardM_isRegular
+#print axioms Erdos623.Forcing.kappaCC_func_covering
+#print axioms Erdos623.Forcing.kappaCC_preserves_regular
+#print axioms Erdos623.Forcing.kappaCC_preserves_cardinals_ge
+#print axioms Erdos623.Forcing.kappaClosed_no_new_seq
+#print axioms Erdos623.Forcing.kappaClosed_no_new_bounded_subset
+#print axioms Erdos623.Forcing.kappaClosed_preserves_cardinals_le
+#print axioms Erdos623.Forcing.ForcingPosetIso.forcingExtEquiv
+#print axioms Erdos623.Forcing.ForcingPosetIso.cardinal_iff_of_posetIso
+#print axioms Erdos623.Forcing.isGenericFilter_projLeftG
+#print axioms Erdos623.Forcing.isGenericFilter_projRightG
+#print axioms Erdos623.Forcing.isGenericFilter_prod_right_in_ext
+#print axioms Erdos623.Forcing.prod_cc_closed_func_covering
+#print axioms Erdos623.Forcing.prod_cc_closed_preserves_regular
