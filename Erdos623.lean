@@ -7,3 +7,9 @@ module
 public import Erdos623.Combinatorics
 public import Erdos623.Syntax
 public import Erdos623.Faithfulness
+public import Erdos623.Model.Definable
+public import Erdos623.Model.SetOps
+public import Erdos623.Model.Basic
+public import Erdos623.Model.Collapse
+public import Erdos623.Model.CardinalArith
+public import Erdos623.Model.Bridge
