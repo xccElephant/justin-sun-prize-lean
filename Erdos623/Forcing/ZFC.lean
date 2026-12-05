@@ -11,7 +11,7 @@ public import Erdos623.Forcing.Engine
 
 For any model `M ⊨ ZFC`, any internal forcing poset `ℙ : ForcingPoset M`, and any `M`-generic
 filter `G` (`hG : IsGenericFilter ℙ G`), this module proves that the quotient generic extension
-`ForcingExt ℙ hG` satisfies every axiom of `ZFC`:
+`ForcingExt ℙ hG` satisfies all principles of `ZFC`:
 
 - Extensionality (`forcingExt_models_axExt`)
 - Empty Set (`forcingExt_models_axEmpty`)
