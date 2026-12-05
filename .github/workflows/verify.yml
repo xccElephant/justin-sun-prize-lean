@@ -19,3 +19,7 @@ jobs:
         run: lake --wfail build
       - name: Run StatementAudit
         run: lake env lean StatementAudit.lean
+      - name: Kernel replay Erdos623 (--fresh)
+        run: lake env leanchecker --fresh Erdos623
+      - name: Kernel replay StatementAudit (--fresh)
+        run: lake env leanchecker --fresh StatementAudit
