@@ -532,7 +532,7 @@ lemma ordIsoFin_fixes_init {w₁ w₂ wstar : M}
 /-! ### 3. Stepwise Amalgamation (`sb_amalgamate_pair`) for `[Sh88]` Fact 2.5 -/
 
 /-- Helper: `pushM` preserves `pleIter` and fixes `Mset N w*` whenever `σ` fixes `w*` pointwise. -/
-private lemma pushM_props {α Q β w₁ w₂ wstar σ r₁ r₂ r₁' r₂' : M}
+lemma pushM_props {α Q β w₁ w₂ wstar σ r₁ r₂ r₁' r₂' : M}
     (hQ : IsShelahIterM α Q) (hβ : β ∈ₘ α) (hβ_s : β ∈ₘ succOrdM α)
     (he1 : (iterEseq Q ⬝ₘ β) = natToM M 1)
     (hw₁ : w₁ ∈ₘ finSubM (succCardM (omegaM M))) (hw₂ : w₂ ∈ₘ finSubM (succCardM (omegaM M)))
