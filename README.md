@@ -45,7 +45,7 @@ All public theorems are re-exported from `Erdos1127` (and `JSP000935`) and indep
 
 Every theorem depends solely on the standard Lean 4 kernel axioms `[propext, Classical.choice, Quot.sound]`.
 
-## Architecture (36 Lean Files, 46,639 LOC)
+## Architecture (36 Lean Files, 46,670 LOC)
 
 - **Object-Level Equivalence** (`Erdos1127/Geometry/Locus.lean`, `Erdos1127/Geometry.lean`):
   - Clean-room formalization of Erdős–Kakutani / Davies necessity ($n = 1$ and all $n \ge 1$) and Kunen's transfinite $\omega_1$-recursion over countable Euclidean subfields, affine/spherical loci, stereographic parameterization, and small-ball richness.

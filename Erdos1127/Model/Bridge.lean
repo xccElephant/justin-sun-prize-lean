@@ -7,21 +7,17 @@ module
 public import Erdos1127.Model.CardinalArith
 
 /-!
-# Internalized Combinatorial Bridges, Koepke Lemma 1.1 & Lemma 4.2 Inside Models of ZFC
+# Internal Projections, `ωₘ` Arithmetic, Finite-Set Helpers, and Skolem Hulls in `M ⊨ ZFC`
 
 For an arbitrary first-order model `M ⊨ ZFC`, this module formalizes:
 
-1. **Internal arithmetic on `ωₘ`** (`addM`, `doubleM`, `triM`, `cantorM`) and finite-set helpers
-   (`exists_surj_of_cardLeM`, `isFiniteM_sUnion_fin`, `exists_bound_of_fin_sub_omegaM`, `ordMinM`).
-2. **Skolem-hull metatheory inside `M`**: `defFn1_hullM`, `hullM_finite_support`, and
-   `cardLeM_hullM`.
-3. **Internal Erdős #623 & Lee's ZFC Bridge**:
-   - `E623M M` and `models_E623_iff : (M ⊨ E623_sentence) ↔ E623M M`
-   - `FS_M`, `Fr_M`
-   - `E623M_iff_FS1M`, `FS1M_iff_FSOmegaM`, `FSOmegaM_iff_FrOmegaM`, and `E623M_iff_FrOmegaM`.
-4. **Internalized Koepke (1984) Lemma 1.1** (`koepke_lemma_1_1`), ready for `M5` (`Constructible/`).
-5. **Internalized Koepke (1984) Lemma 4.2** (`StarPropertyM` and `starPropertyM_implies_E623M`),
-   ready for `M6`–`M8` (`Forcing/`).
+1. **Utility combinators & projections**: `isFuncM_ext`, `fstM` / `sndM`, `defFn2_funsM`,
+   `funcImgM`, `cardM_eq_self`, `omegaM_mem_isCardinal`, and `alephOmegaM_isInfCardinal`.
+2. **Internal arithmetic on `ωₘ` & finite-set helpers**: `addM`, `doubleM`, `triM`,
+   `cantorM` (with injectivity), `exists_surj_of_cardLeM`, `isFiniteM_sUnion_fin`,
+   `exists_bound_of_fin_sub_omegaM`, `cardEqM_union_disjoint_fin`, and `ordMinM`.
+3. **Skolem-hull metatheory & tuple helpers inside `M`**: `IsOpsClosedM`, `defFn1_hullM`,
+   `hullM_finite_support`, `cardLeM_funsM_fin`, `cardLeM_hullM`, and `mkPairTupleM`.
 -/
 
 @[expose] public section

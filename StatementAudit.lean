@@ -88,6 +88,33 @@ theorem audit_independent :
     ¬ (Erdos1127.L_ZFC.ZFC ⊨ᵇ ∼ Erdos1127.L_ZFC.E1127_sentence) :=
   Erdos1127.erdos1127_independent
 
+theorem audit_jsp000935_erdos1127_iff_CH :
+    JSP000935.Erdos1127Statement ↔ JSP000935.ContinuumHypothesis :=
+  JSP000935.erdos1127_iff_CH
+
+theorem audit_jsp000935_erdos1127Dim_iff_CH {n : ℕ} (hn : 1 ≤ n) :
+    JSP000935.Erdos1127Dim n ↔ JSP000935.ContinuumHypothesis :=
+  JSP000935.erdos1127Dim_iff_CH hn
+
+theorem audit_jsp000935_sentence_faithful :
+    (ZFSet.{0} ⊨ JSP000935.E1127_sentence) ↔ JSP000935.Erdos1127Statement :=
+  JSP000935.erdos1127_sentence_faithful
+
+theorem audit_jsp000935_CH_faithful :
+    (ZFSet.{0} ⊨ JSP000935.CH_sentence) ↔ JSP000935.ContinuumHypothesis :=
+  JSP000935.CH_sentence_faithful
+
+theorem audit_jsp000935_models_E1127_iff_CH
+    {N : Type*} [Erdos1127.L_ZFC.Structure N] [N ⊨ JSP000935.ZFC] :
+    (N ⊨ JSP000935.E1127_sentence) ↔ (N ⊨ JSP000935.CH_sentence) :=
+  JSP000935.models_E1127_iff_CH
+
+theorem audit_jsp000935_relative_consistency :
+    Erdos1127.L_ZFC.Consistent JSP000935.ZFC →
+      Erdos1127.L_ZFC.Consistent (insert JSP000935.E1127_sentence JSP000935.ZFC) ∧
+      Erdos1127.L_ZFC.Consistent (insert (∼ JSP000935.E1127_sentence) JSP000935.ZFC) :=
+  JSP000935.erdos1127_relative_consistency
+
 theorem audit_jsp000935_independent :
     ¬ (JSP000935.ZFC ⊨ᵇ JSP000935.E1127_sentence) ∧
     ¬ (JSP000935.ZFC ⊨ᵇ ∼ JSP000935.E1127_sentence) :=

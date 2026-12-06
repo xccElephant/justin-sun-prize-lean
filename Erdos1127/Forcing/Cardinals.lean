@@ -10,7 +10,7 @@ public import Erdos1127.Forcing.ZFC
 # Ground-Model Absoluteness, `κ`-cc, `κ`-Closure, and Product Forcing Preservation
 
 Building on `ForcingExt ℙ hG ⊨ ZFC`, this module establishes the cardinal and product
-preservation infrastructure required by `M7` (Prikry forcing) and `M8` (Levy collapse product):
+preservation infrastructure used by downstream forcing constructions (including Cohen forcing):
 
 1. **Absoluteness of `embedG ℙ hG : M → ForcingExt ℙ hG`**: exact preservation of set
    operations, ordered pairs, functions, application, ordinals, `ωₘ`, finiteness, and downward

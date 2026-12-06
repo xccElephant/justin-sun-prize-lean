@@ -110,9 +110,20 @@ abbrev ContinuumHypothesis := Erdos1127.ContinuumHypothesis
 theorem erdos1127_iff_CH : Erdos1127Statement ↔ ContinuumHypothesis :=
   Erdos1127.erdos1127_iff_CH
 
+theorem erdos1127Dim_iff_CH {n : ℕ} (hn : 1 ≤ n) : Erdos1127Dim n ↔ ContinuumHypothesis :=
+  Erdos1127.erdos1127Dim_iff_CH hn
+
 theorem erdos1127_sentence_faithful :
     (ZFSet.{0} ⊨ E1127_sentence) ↔ Erdos1127Statement :=
   Erdos1127.erdos1127_sentence_faithful
+
+theorem CH_sentence_faithful :
+    (ZFSet.{0} ⊨ CH_sentence) ↔ ContinuumHypothesis :=
+  Erdos1127.CH_sentence_faithful
+
+theorem models_E1127_iff_CH {N : Type*} [Erdos1127.L_ZFC.Structure N] [N ⊨ ZFC] :
+    (N ⊨ E1127_sentence) ↔ (N ⊨ CH_sentence) :=
+  Erdos1127.models_E1127_iff_CH
 
 theorem erdos1127_consistent_pos :
     Erdos1127.L_ZFC.Consistent ZFC → Erdos1127.L_ZFC.Consistent (insert E1127_sentence ZFC) :=

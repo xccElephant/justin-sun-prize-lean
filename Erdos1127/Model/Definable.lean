@@ -15,8 +15,8 @@ This module provides a clean, de Bruijn-free definability calculus `Definable M 
 `rep_exists`, and `image_exists` connecting `Def1`/`Def2` directly to the Separation
 and Replacement schemas of `ZFC`.
 
-Both `Erdos1127.Model.Basic` / `Bridge` and downstream `Constructible/` (`M5`) and
-`Forcing/` (`M6`) modules use this layer to apply Separation and Replacement cleanly.
+Both `Erdos1127.Model.Basic` / `Bridge` and downstream `Constructible/`, `Forcing/`,
+`Cohen/`, and `Internal/` modules use this layer to apply Separation and Replacement cleanly.
 -/
 
 @[expose] public section

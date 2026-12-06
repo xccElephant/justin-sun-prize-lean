@@ -7,7 +7,7 @@ module
 public import Erdos1127.Model.SetOps
 
 /-!
-# Ordinals, Transfinite Recursion, Cardinals, `ℵ_ω`, and Measurable Cardinals in `M ⊨ ZFC`
+# Ordinals, Transfinite Recursion, and Cardinals in `M ⊨ ZFC`
 
 This module builds the full ordinal and cardinal infrastructure inside an arbitrary model
 `(M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC]`:
@@ -20,9 +20,6 @@ This module builds the full ordinal and cardinal infrastructure inside an arbitr
 3. Cardinals (`CardLeM`, `CardEqM`, `CardLtM`, `IsCardinalM`), collapse of subsets of ordinals,
    Hartogs' theorem (`hartogs_exists`), Well-Ordering (`well_order_exists`), `cardM`,
    cardinal successor (`succCardM`), `alephSeqM`, and `alephOmegaM` (`ℵ_ωₘ`).
-4. Ultrafilters, `κ`-completeness, measurable cardinals (`IsMeasurableM`), and exact
-   realization equivalences connecting `M ⊨ MC_sentence` and `isAlephOmegaF` to the
-   internal predicates.
 -/
 
 @[expose] public section
