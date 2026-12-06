@@ -261,7 +261,7 @@ def isAlephOmegaF {n : ℕ} (k : Fin n) : L_ZFC.BoundedFormula Empty n :=
 def isFinSubF {n : ℕ} (P X : Fin n) : L_ZFC.BoundedFormula Empty n :=
   ∀' ((memF z0 P.castSucc) ⇔ (subF z0 X.castSucc ⊓ isFiniteF z0))
 
-/-! ### 4. Standard ZFC Axioms, Measurable Cardinal Sentence, and Erdős #623 Sentence -/
+/-! ### 4. Standard ZFC Axioms, Measurable Cardinal Sentence, and Erdős #474 Sentence -/
 
 /-- Axiom of Extensionality: sets with the same elements are equal. -/
 def axExt : L_ZFC.Sentence :=

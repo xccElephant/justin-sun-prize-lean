@@ -567,10 +567,9 @@ def allSubformulas : ∀ {n : ℕ}, L_ZFC.BoundedFormula Empty n → List (Σ k 
   | _, .imp φ ψ => allSubformulas φ ++ allSubformulas ψ
   | n, .all φ => ⟨n, φ⟩ :: allSubformulas φ
 
-/-- **Lévy Reflection Theorem for `L_M`**: for any finite list `L` of `L_ZFC` formulas (Wait: given
-any list `l` of universal subformulas closed under subformulas) and any ordinal `α₀`, there exists
-a limit ordinal `β > α₀` such that EVERY formula `φ` whose `allSubformulas φ ⊆ l` is absolute
-between `L_M β` and `InL`! -/
+/-- **Lévy Reflection Theorem for `L_M`**: for any finite list `l` of universal subformulas
+and any ordinal `α₀`, there exists a limit ordinal `β > α₀` such that every `L_ZFC`-formula `φ`
+with `allSubformulas φ ⊆ l` is absolute between `L_M β` and `InL`. -/
 theorem levy_reflection_L (l : List (Σ n : ℕ, L_ZFC.BoundedFormula Empty (n + 1)))
     {α₀ : M} (hα₀ : IsOrdinalM α₀) :
     ∃ β : M, IsLimitOrdM β ∧ α₀ ∈ₘ β ∧

@@ -4,7 +4,7 @@ Released under MIT license as described in the file LICENSE.
 -/
 module
 
-public import Erdos474.Forcing.Product
+public import Erdos474.Forcing.Cardinals
 
 /-!
 # Normal Ultrafilters, Strong Inaccessibility, and Rowbottom Homogeneity Inside `M ⊨ ZFC`
@@ -1931,7 +1931,7 @@ theorem rowbottom_all_fin_hom {κ U lam c : M} (hκ : IsInfCardinalM κ) (hωκ 
   obtain ⟨ht₂, hr₂⟩ := hmk_inc s₂ hs₂_sub hs₂_fin hceq.symm
   rw [← hr₁, ← hr₂, hvn_hom _ ht₁, hvn_hom _ ht₂]
 
-/-- Regressive-tail Rowbottom Lemma (used in Koepke §4 backward induction):
+/-- Regressive-tail Rowbottom Lemma (used in Shelah `[Sh88]` Claim 2.7 indiscernible construction):
 for any `r m ∈ₘ ωₘ` with `r ∈ₘ m` and any `c : incTuplesM m κ → κ` satisfying
 `∀ t ∈ₘ incTuplesM m (κ \ₘ {∅ₘ}), (c ⬝ₘ t) ∈ₘ (t ⬝ₘ r)`, there exists `H ∈ₘ U` such that
 for any `t₁, t₂ ∈ₘ incTuplesM m H` agreeing on `r`, `(c ⬝ₘ t₁) = (c ⬝ₘ t₂)`. -/

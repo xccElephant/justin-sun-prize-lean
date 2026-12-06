@@ -7,21 +7,18 @@ module
 public import Erdos474.Model.CardinalArith
 
 /-!
-# Internalized Combinatorial Bridges, Koepke Lemma 1.1 & Lemma 4.2 Inside Models of ZFC
+# Internalized Arithmetic, Skolem-Hull Metatheory, and Ordinal Collapse Inside Models of ZFC
 
 For an arbitrary first-order model `M ⊨ ZFC`, this module formalizes:
 
-1. **Internal arithmetic on `ωₘ`** (`addM`, `doubleM`, `triM`, `cantorM`) and finite-set helpers
-   (`exists_surj_of_cardLeM`, `isFiniteM_sUnion_fin`, `exists_bound_of_fin_sub_omegaM`, `ordMinM`).
-2. **Skolem-hull metatheory inside `M`**: `defFn1_hullM`, `hullM_finite_support`, and
-   `cardLeM_hullM`.
-3. **Internal Erdős #623 & Lee's ZFC Bridge**:
-   - `E623M M` and `models_E623_iff : (M ⊨ E623_sentence) ↔ E623M M`
-   - `FS_M`, `Fr_M`
-   - `E623M_iff_FS1M`, `FS1M_iff_FSOmegaM`, `FSOmegaM_iff_FrOmegaM`, and `E623M_iff_FrOmegaM`.
-4. **Internalized Koepke (1984) Lemma 1.1** (`koepke_lemma_1_1`), ready for `M5` (`Constructible/`).
-5. **Internalized Koepke (1984) Lemma 4.2** (`StarPropertyM` and `starPropertyM_implies_E623M`),
-   ready for `M6`–`M8` (`Forcing/`).
+1. **Ordered-pair projections & pointwise images** (`fstM`, `sndM`, `funcImgM`).
+2. **Internal arithmetic on `ωₘ`** (`addM`, `doubleM`, `triM`, `cantorM`), finite-set helpers
+   (`exists_surj_of_cardLeM`, `isFiniteM_sUnion_fin`, `exists_bound_of_fin_sub_omegaM`), and
+   ordinal minimization (`ordMinM`).
+3. **Skolem-hull metatheory inside `M`**: `IsOpsClosedM`, `defFn1_hullM`, `hullM_finite_support`,
+   and `cardLeM_hullM`.
+4. **Order-isomorphisms and ordinal collapse of sets of ordinals**: `mkPairTupleM`, `IsOrdIsoM`,
+   and `ordCollapseM`.
 -/
 
 @[expose] public section

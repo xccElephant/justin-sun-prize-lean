@@ -22,7 +22,7 @@ proves:
    `Erdos474.Syntax` (`isFuncF`, `isInjF`, `isBijF`, `cardLeF`, `cardEqF`, `cardLtF`,
    `isOrdinalF`, `isLimitOrdF`, `isOmegaF`, `isFiniteF`, `isCardinalF`, `isSuccCardF`,
    `isAlephOmegaF`, `isFinSubF`).
-3. `erdos623_sentence_faithful`: `(ZFSet.{u} ⊨ E623_sentence) ↔ Erdos474Statement.{u}`.
+3. `erdos474_sentence_faithful`: `(ZFSet.{0} ⊨ E474_sentence) ↔ Erdos474Statement`.
 4. `MC_sentence_faithful`: `(ZFSet.{u} ⊨ MC_sentence) ↔ ExistsMeasurableCardinal.{u}`.
 -/
 
