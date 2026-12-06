@@ -210,7 +210,9 @@ def IsCleanShelahIterM (α Q : M) : Prop :=
     (sbH (dataseq ⬝ₘ β)) ⊆ₘ prodM (prodM (subLe2M (succCardM (omegaM M))) (subLe2M (succCardM (omegaM M))))
       (powersetM (prodM β β)) ∧
     (dataseq ⬝ₘ β) = packSBData (sbD (dataseq ⬝ₘ β)) (sbE1 (dataseq ⬝ₘ β)) (sbE2 (dataseq ⬝ₘ β))
-      (sbTheta (dataseq ⬝ₘ β)) (sbN (dataseq ⬝ₘ β)) (sbH (dataseq ⬝ₘ β)) (sbR (dataseq ⬝ₘ β))) ∧
+      (sbTheta (dataseq ⬝ₘ β)) (sbN (dataseq ⬝ₘ β)) (sbH (dataseq ⬝ₘ β)) (sbR (dataseq ⬝ₘ β)) ∧
+    (∀ u : M, u ∈ₘ subLe2M (succCardM (omegaM M)) →
+      CardLeM (sbN (dataseq ⬝ₘ β) ⬝ₘ u) (succCardM (omegaM M)))) ∧
   Q = packIter Pseq eseq dataseq
 
 lemma cleanShelahIter_mem_vonNeumannM {κ α Q : M} (hκ_inacc : IsStronglyInaccessibleM κ)
@@ -275,7 +277,7 @@ lemma cleanShelahIter_mem_vonNeumannM {κ α Q : M} (hκ_inacc : IsStronglyInacc
             (powersetM_mem_vonNeumannM hκ_lim (prodM_mem_vonNeumannM hκ_lim hβ_V hβ_V))) hcl.1
         have hR_V : sbR (iterDseq Q ⬝ₘ β) ∈ₘ vonNeumannM κ :=
           subM_mem_vonNeumannM hκ_lim (prodM_mem_vonNeumannM hκ_lim hω₁_V hPβ_V) hSB.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1
-        rw [hcl.2]
+        rw [hcl.2.1]
         exact opairM_mem_vonNeumannM hκ_lim hD_V (opairM_mem_vonNeumannM hκ_lim he1_V
           (opairM_mem_vonNeumannM hκ_lim he2_V (opairM_mem_vonNeumannM hκ_lim hθ_V
             (opairM_mem_vonNeumannM hκ_lim hN_V (opairM_mem_vonNeumannM hκ_lim hH_V hR_V)))))
@@ -1361,7 +1363,8 @@ lemma def2_isCleanShelahIterM : Def2 M (IsCleanShelahIterM (M := M)) := by
   have h6 : Definable M (fun xs : Fin 5 → M => ∀ β : M, β ∈ₘ xs 0 → (xs 3 ⬝ₘ β) = natToM M 1 →
       (sbH (xs 4 ⬝ₘ β)) ⊆ₘ prodM S2xS2 (powersetM (prodM β β)) ∧
       (xs 4 ⬝ₘ β) = packSBData (sbD (xs 4 ⬝ₘ β)) (sbE1 (xs 4 ⬝ₘ β)) (sbE2 (xs 4 ⬝ₘ β))
-        (sbTheta (xs 4 ⬝ₘ β)) (sbN (xs 4 ⬝ₘ β)) (sbH (xs 4 ⬝ₘ β)) (sbR (xs 4 ⬝ₘ β))) := by
+        (sbTheta (xs 4 ⬝ₘ β)) (sbN (xs 4 ⬝ₘ β)) (sbH (xs 4 ⬝ₘ β)) (sbR (xs 4 ⬝ₘ β)) ∧
+      (∀ u : M, u ∈ₘ S2 → CardLeM (sbN (xs 4 ⬝ₘ β) ⬝ₘ u) (succCardM (omegaM M)))) := by
     have hsubH : Def2 M (fun d β => sbH d ⊆ₘ prodM S2xS2 (powersetM (prodM β β))) := by
       have h6' : Definable M (fun zs : Fin 6 → M => sbH (zs 0) = zs 2 ∧ prodM (zs 1) (zs 1) = zs 3 ∧
           powersetM (zs 3) = zs 4 ∧ prodM S2xS2 (zs 4) = zs 5 ∧ zs 2 ⊆ₘ zs 5) :=
@@ -1406,16 +1409,36 @@ lemma def2_isCleanShelahIterM : Def2 M (IsCleanShelahIterM (M := M)) := by
           set a4 := sbTheta d; set a5 := sbN d; set a6 := sbH d; set a7 := sbR d
           have hd : d = packSBData a1 a2 a3 a4 a5 a6 a7 := heq
           rw [hd]; simp [packSBData]
+    have hNcard : Def1 M (fun d => ∀ u : M, u ∈ₘ S2 → CardLeM (sbN d ⬝ₘ u) (succCardM (omegaM M))) := by
+      set ω₁ := succCardM (omegaM M)
+      have hω₁_card : IsCardinalM ω₁ := (succCardM_spec (omegaM_isCardinal (M := M))).1
+      have hcle : Def1 M (fun A => CardLeM A ω₁) :=
+        (Def1.comp_fn defFn1_cardM (Def1.of_def2_right ω₁ def2_subM)).iff_of_equiv fun A => by
+          have h := cardM_le_iff (X := A) (Y := ω₁); rw [cardM_eq_self hω₁_card] at h; exact h
+      have h3 : Definable M (fun zs : Fin 3 → M => sbN (zs 0) = zs 2 ∧ CardLeM (zs 2 ⬝ₘ zs 1) ω₁) := by
+        have h4 : Definable M (fun us : Fin 4 → M => (us 2 ⬝ₘ us 1) = us 3 ∧ CardLeM (us 3) ω₁) :=
+          (defFn2_appM.reindex (fun i : Fin 3 => match i with | ⟨0, _⟩ => 2 | ⟨1, _⟩ => 1 | ⟨2, _⟩ => 3)).and
+            (hcle.reindex (fun _ : Fin 1 => 3))
+        have hcl' := (Definable.ex h4).iff_of_equiv (Q := fun zs : Fin 3 → M => CardLeM (zs 2 ⬝ₘ zs 1) ω₁) fun zs =>
+          ⟨fun ⟨v, hv, hc⟩ => by have hv' : (zs 2 ⬝ₘ zs 1) = v := hv; rw [hv']; exact hc,
+           fun hc => ⟨zs 2 ⬝ₘ zs 1, rfl, hc⟩⟩
+        exact (defFn1_sbN.reindex (fun i : Fin 2 => match i with | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 2)).and hcl'
+      have h2 := (Definable.ex h3).iff_of_equiv (Q := fun zs : Fin 2 → M => CardLeM (sbN (zs 0) ⬝ₘ zs 1) ω₁) fun zs =>
+        ⟨fun ⟨N, hN, hc⟩ => by have hN' : sbN (zs 0) = N := hN; rw [hN']; exact hc,
+         fun hc => ⟨sbN (zs 0), rfl, hc⟩⟩
+      exact Definable.all (((Def1.mem_const S2).reindex (fun _ : Fin 1 => 1)).imp h2)
     have h7 : Definable M (fun ys : Fin 7 → M => (ys 4 ⬝ₘ ys 5) = ys 6 ∧
         sbH (ys 6) ⊆ₘ prodM S2xS2 (powersetM (prodM (ys 5) (ys 5))) ∧
-        ys 6 = packSBData (sbD (ys 6)) (sbE1 (ys 6)) (sbE2 (ys 6)) (sbTheta (ys 6)) (sbN (ys 6)) (sbH (ys 6)) (sbR (ys 6))) :=
+        ys 6 = packSBData (sbD (ys 6)) (sbE1 (ys 6)) (sbE2 (ys 6)) (sbTheta (ys 6)) (sbN (ys 6)) (sbH (ys 6)) (sbR (ys 6)) ∧
+        (∀ u : M, u ∈ₘ S2 → CardLeM (sbN (ys 6) ⬝ₘ u) (succCardM (omegaM M)))) :=
       (defFn2_appM.reindex (fun i : Fin 3 => match i with | ⟨0, _⟩ => 4 | ⟨1, _⟩ => 5 | ⟨2, _⟩ => 6)).and
         ((hsubH.reindex (fun i : Fin 2 => match i with | ⟨0, _⟩ => 6 | ⟨1, _⟩ => 5)).and
-          (hpack.reindex (fun _ : Fin 1 => 6)))
+          ((hpack.reindex (fun _ : Fin 1 => 6)).and (hNcard.reindex (fun _ : Fin 1 => 6))))
     have hbody := (Definable.ex h7).iff_of_equiv
       (Q := fun ys : Fin 6 → M => sbH (ys 4 ⬝ₘ ys 5) ⊆ₘ prodM S2xS2 (powersetM (prodM (ys 5) (ys 5))) ∧
         (ys 4 ⬝ₘ ys 5) = packSBData (sbD (ys 4 ⬝ₘ ys 5)) (sbE1 (ys 4 ⬝ₘ ys 5)) (sbE2 (ys 4 ⬝ₘ ys 5))
-          (sbTheta (ys 4 ⬝ₘ ys 5)) (sbN (ys 4 ⬝ₘ ys 5)) (sbH (ys 4 ⬝ₘ ys 5)) (sbR (ys 4 ⬝ₘ ys 5))) fun ys =>
+          (sbTheta (ys 4 ⬝ₘ ys 5)) (sbN (ys 4 ⬝ₘ ys 5)) (sbH (ys 4 ⬝ₘ ys 5)) (sbR (ys 4 ⬝ₘ ys 5)) ∧
+        (∀ u : M, u ∈ₘ S2 → CardLeM (sbN (ys 4 ⬝ₘ ys 5) ⬝ₘ u) (succCardM (omegaM M)))) fun ys =>
       ⟨fun ⟨d, hd, hb⟩ => by have hd' : (ys 4 ⬝ₘ ys 5) = d := hd; rw [hd']; exact hb,
        fun hb => ⟨ys 4 ⬝ₘ ys 5, rfl, hb⟩⟩
     exact Definable.all ((Definable.mem 5 0).imp

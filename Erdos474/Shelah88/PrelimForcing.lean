@@ -348,7 +348,8 @@ lemma iter_extend_sb {α Q data : M} (hQ : IsCleanShelahIterM α Q)
     (hSB : IsSBStageDataM (iterPseq Q ⬝ₘ α) α data)
     (hH_sub : sbH data ⊆ₘ prodM (prodM (subLe2M (succCardM (omegaM M))) (subLe2M (succCardM (omegaM M))))
       (powersetM (prodM α α)))
-    (hpack : data = packSBData (sbD data) (sbE1 data) (sbE2 data) (sbTheta data) (sbN data) (sbH data) (sbR data)) :
+    (hpack : data = packSBData (sbD data) (sbE1 data) (sbE2 data) (sbTheta data) (sbN data) (sbH data) (sbR data))
+    (hN_card : ∀ u : M, u ∈ₘ subLe2M (succCardM (omegaM M)) → CardLeM (sbN data ⬝ₘ u) (succCardM (omegaM M))) :
     let Q' := iterExtendSB α Q data
     IsCleanShelahIterM (succOrdM α) Q' ∧
     plePrelim (opairM (succOrdM α) Q') (opairM α Q) ∧
@@ -516,7 +517,7 @@ lemma iter_extend_sb {α Q data : M} (hQ : IsCleanShelahIterM α Q)
       · rw [heseq'_app_lt β hβα] at he0; rw [hdataseq'_app_lt β hβα]; exact hQ.2.2.2.2.1 β hβα he0
     · rw [heseq'_eq] at he1; rw [hdataseq'_eq]
       rcases mem_succOrdM.mp hβ with rfl | hβα
-      · rw [hdataseq'_app_top]; exact ⟨hH_sub, hpack⟩
+      · rw [hdataseq'_app_top]; exact ⟨hH_sub, hpack, hN_card⟩
       · rw [heseq'_app_lt β hβα] at he1; rw [hdataseq'_app_lt β hβα]; exact hQ.2.2.2.2.2.1 β hβα he1
     · rw [hPseq'_eq, heseq'_eq, hdataseq'_eq]; rfl
   refine ⟨hCl', ?_, by rw [heseq'_eq]; exact heseq'_app_top, by rw [hdataseq'_eq]; exact hdataseq'_app_top⟩
