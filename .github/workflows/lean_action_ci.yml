@@ -1,0 +1,31 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Build all targets with --wfail
+        run: lake --wfail build
+      - name: Verify zero sorry / admit / axiom / native_decide
+        run: |
+          if grep -rnE '(^|\s)(sorry|admit|native_decide)\b|^\s*(noncomputable\s+|private\s+|protected\s+)?axiom\b' Erdos1127.lean StatementAudit.lean Erdos1127/; then
+            echo "Forbidden shortcut token found!"
+            exit 1
+          fi
+      - name: Run StatementAudit
+        run: lake env lean StatementAudit.lean
+      - name: Kernel replay Erdos1127 (--fresh)
+        run: lake env leanchecker --fresh Erdos1127
+      - name: Kernel replay StatementAudit (--fresh)
+        run: lake env leanchecker --fresh StatementAudit

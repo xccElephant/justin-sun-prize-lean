@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Chucheng Xiang. All rights reserved.
-Released under Apache 2.0 or MIT license; see LICENSE for details.
+Released under MIT license as described in the file LICENSE.
 -/
 import Erdos1127.Internal.KunenSucc
 import Erdos1127.Constructible.CH
