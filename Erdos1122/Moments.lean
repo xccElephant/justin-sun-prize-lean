@@ -73,7 +73,7 @@ def centeredInd (p n : ℕ) : ℝ :=
   (if p ∣ n then (1 : ℝ) else 0) - 1 / (p : ℝ)
 
 /-- Helper: product of nonnegative reals bounded by another function. -/
-private lemma real_prod_le_prod {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
+lemma real_prod_le_prod {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
     (hf : ∀ i ∈ s, 0 ≤ f i) (hfg : ∀ i ∈ s, f i ≤ g i) :
     ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i := by
   classical
@@ -88,13 +88,13 @@ private lemma real_prod_le_prod {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
     exact mul_le_mul (hfg a (mem_insert_self a t)) hle hprod_nn hga
 
 /-- Helper: product of reals in `[0, 1]` is `≤ 1`. -/
-private lemma real_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+lemma real_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf0 : ∀ i ∈ s, 0 ≤ f i) (hf1 : ∀ i ∈ s, f i ≤ 1) :
     ∏ i ∈ s, f i ≤ 1 :=
   (real_prod_le_prod s f (fun _ => 1) hf0 hf1).trans_eq (by simp)
 
 /-- Helper: strict inequality of products of positive reals over a nonempty finset. -/
-private lemma real_prod_lt_prod {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
+lemma real_prod_lt_prod {ι : Type*} (s : Finset ι) (f g : ι → ℝ)
     (hs : s.Nonempty) (hf : ∀ i ∈ s, 0 < f i) (hfg : ∀ i ∈ s, f i < g i) :
     ∏ i ∈ s, f i < ∏ i ∈ s, g i := by
   classical
